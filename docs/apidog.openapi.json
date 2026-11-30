@@ -12020,195 +12020,6 @@
         ]
       }
     },
-    "/api/scan/treasury_council_collective/proposal": {
-      "post": {
-        "description": "Returns details for one treasury council collective proposal.\nThis API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame",
-        "tags": [
-          "Governance"
-        ],
-        "summary": "Get treasury council collective proposal details",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/internal_server_http.treasuryCouncilCollectiveProposalParam"
-              }
-            }
-          },
-          "description": "params",
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/internal_server_http.J"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "info": {
-                              "$ref": "#/components/schemas/subscan_internal_model.TreasuryCouncilCollectiveProposalDetailsJson"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "x-synonyms": [
-          "treasury",
-          "council",
-          "collective",
-          "governance",
-          "scan",
-          "proposal",
-          "referendum",
-          "vote"
-        ]
-      }
-    },
-    "/api/scan/treasury_council_collective/proposals": {
-      "post": {
-        "description": "Returns a paginated treasury council collective proposal list.\nThis API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame",
-        "tags": [
-          "Governance"
-        ],
-        "summary": "List treasury council collective proposals",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/internal_server_http.treasuryCouncilCollectiveProposalsParam"
-              }
-            }
-          },
-          "description": "params",
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/internal_server_http.J"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "count": {
-                              "type": "integer"
-                            },
-                            "list": {
-                              "type": "array",
-                              "items": {
-                                "$ref": "#/components/schemas/subscan_internal_model.TreasuryCouncilCollectiveProposalJson"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "x-synonyms": [
-          "treasury",
-          "council",
-          "collective",
-          "governance",
-          "scan",
-          "proposals",
-          "referendum",
-          "vote"
-        ]
-      }
-    },
-    "/api/scan/treasury_council_collective/votes": {
-      "post": {
-        "description": "Returns paginated vote records for one treasury council collective proposal.\nThis API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame",
-        "tags": [
-          "Governance"
-        ],
-        "summary": "List treasury council collective votes",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/internal_server_http.treasuryCouncilCollectiveVotesParam"
-              }
-            }
-          },
-          "description": "params",
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/internal_server_http.J"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "count": {
-                              "type": "integer"
-                            },
-                            "list": {
-                              "type": "array",
-                              "items": {
-                                "$ref": "#/components/schemas/subscan_internal_model.TreasuryCouncilCollectiveVoteJson"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "x-synonyms": [
-          "treasury",
-          "council",
-          "collective",
-          "vote",
-          "governance",
-          "scan",
-          "votes",
-          "referendum"
-        ]
-      }
-    },
     "/api/scan/treasury_spend/proposal": {
       "post": {
         "description": "Returns details for one treasury spend proposal.\nThis API only supports networks with treasury frame",
@@ -15212,10 +15023,6 @@
       "description": "Agung-testnet"
     },
     {
-      "url": "https://altair.api.subscan.io",
-      "description": "Altair"
-    },
-    {
       "url": "https://assethub-kusama.api.subscan.io",
       "description": "Assethub-kusama"
     },
@@ -15274,14 +15081,6 @@
     {
       "url": "https://canary-matrix.api.subscan.io",
       "description": "Canary-matrix"
-    },
-    {
-      "url": "https://centrifuge.api.subscan.io",
-      "description": "Centrifuge"
-    },
-    {
-      "url": "https://centrifuge-standalone-history.api.subscan.io",
-      "description": "Centrifuge-standalone-history"
     },
     {
       "url": "https://collectives-polkadot.api.subscan.io",
@@ -15358,18 +15157,6 @@
     {
       "url": "https://midnight-preview.api.subscan.io",
       "description": "Midnight-preview"
-    },
-    {
-      "url": "https://moonbase.api.subscan.io",
-      "description": "Moonbase"
-    },
-    {
-      "url": "https://moonbeam.api.subscan.io",
-      "description": "Moonbeam"
-    },
-    {
-      "url": "https://moonriver.api.subscan.io",
-      "description": "Moonriver"
     },
     {
       "url": "https://mythos.api.subscan.io",
@@ -17453,8 +17240,7 @@
           "system_tx_count_by_variant": {
             "type": "object",
             "additionalProperties": {
-              "type": "integer",
-              "format": "int64"
+              "type": "integer"
             }
           },
           "unique_cardano_address_count": {
@@ -23254,63 +23040,6 @@
           }
         }
       },
-      "internal_server_http.treasuryCouncilCollectiveProposalParam": {
-        "type": "object",
-        "properties": {
-          "proposal_hash": {
-            "type": "string",
-            "minLength": 0
-          },
-          "proposal_id": {
-            "type": "integer",
-            "minimum": 0
-          }
-        }
-      },
-      "internal_server_http.treasuryCouncilCollectiveProposalsParam": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Page number, starting from 0",
-            "type": "integer",
-            "minimum": 0,
-            "example": 0
-          },
-          "row": {
-            "description": "Data size per page",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          }
-        }
-      },
-      "internal_server_http.treasuryCouncilCollectiveVotesParam": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Page number, starting from 0",
-            "type": "integer",
-            "minimum": 0,
-            "example": 0
-          },
-          "proposal_hash": {
-            "type": "string",
-            "minLength": 0
-          },
-          "proposal_id": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "row": {
-            "description": "Data size per page",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          }
-        }
-      },
       "internal_server_http.treasuryProposalParams": {
         "type": "object",
         "properties": {
@@ -25996,8 +25725,7 @@
             }
           },
           "originsCount": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           },
           "voting_total": {
             "type": "integer"
@@ -27441,8 +27169,7 @@
             }
           },
           "originsCount": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           },
           "referendum_locked": {
             "type": "string"
@@ -27467,8 +27194,7 @@
         "type": "object",
         "properties": {
           "count": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           },
           "id": {
             "type": "integer"
@@ -28589,153 +28315,6 @@
           },
           "to_account_display": {
             "$ref": "#/components/schemas/subscan_internal_model.AccountDisplay"
-          }
-        }
-      },
-      "subscan_internal_model.TreasuryCouncilCollectiveProposalDetailsJson": {
-        "type": "object",
-        "properties": {
-          "account": {
-            "$ref": "#/components/schemas/subscan_internal_model.AccountDisplay"
-          },
-          "beneficiary": {
-            "$ref": "#/components/schemas/subscan_internal_model.AccountDisplay"
-          },
-          "beneficiary_amount": {
-            "type": "string"
-          },
-          "call": {
-            "type": "string"
-          },
-          "created_block": {
-            "type": "integer"
-          },
-          "created_block_timestamp": {
-            "type": "integer"
-          },
-          "executed_success": {
-            "type": "boolean"
-          },
-          "module": {
-            "type": "string"
-          },
-          "no": {
-            "type": "integer"
-          },
-          "param": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/subscan_internal_model.ExtrinsicParam"
-            }
-          },
-          "proposal_hash": {
-            "type": "string"
-          },
-          "proposal_id": {
-            "type": "integer"
-          },
-          "status": {
-            "type": "string"
-          },
-          "threshold": {
-            "type": "integer"
-          },
-          "timeline": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/subscan_internal_model.TimelineJson"
-            }
-          },
-          "treasury_id": {
-            "type": "integer"
-          },
-          "treasury_spend": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/subscan_internal_model.TreasurySpend"
-            }
-          },
-          "treasury_type": {
-            "type": "string"
-          },
-          "updated_block": {
-            "type": "integer"
-          },
-          "yes": {
-            "type": "integer"
-          }
-        }
-      },
-      "subscan_internal_model.TreasuryCouncilCollectiveProposalJson": {
-        "type": "object",
-        "properties": {
-          "account": {
-            "$ref": "#/components/schemas/subscan_internal_model.AccountDisplay"
-          },
-          "call": {
-            "type": "string"
-          },
-          "created_block": {
-            "type": "integer"
-          },
-          "created_block_timestamp": {
-            "type": "integer"
-          },
-          "executed_success": {
-            "type": "boolean"
-          },
-          "module": {
-            "type": "string"
-          },
-          "no": {
-            "type": "integer"
-          },
-          "proposal_hash": {
-            "type": "string"
-          },
-          "proposal_id": {
-            "type": "integer"
-          },
-          "status": {
-            "type": "string"
-          },
-          "threshold": {
-            "type": "integer"
-          },
-          "treasury_id": {
-            "type": "integer"
-          },
-          "treasury_type": {
-            "type": "string"
-          },
-          "yes": {
-            "type": "integer"
-          }
-        }
-      },
-      "subscan_internal_model.TreasuryCouncilCollectiveVoteJson": {
-        "type": "object",
-        "properties": {
-          "account": {
-            "$ref": "#/components/schemas/subscan_internal_model.AccountDisplay"
-          },
-          "block_num": {
-            "type": "integer"
-          },
-          "event_index": {
-            "type": "string"
-          },
-          "extrinsic_index": {
-            "type": "string"
-          },
-          "passed": {
-            "type": "boolean"
-          },
-          "proposal_hash": {
-            "type": "string"
-          },
-          "voting_time": {
-            "type": "integer"
           }
         }
       },

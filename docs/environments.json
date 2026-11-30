@@ -19,21 +19,12 @@
       "projectType": "HTTP"
     },
     {
-      "baseUrl": "https://altair.api.subscan.io",
-      "baseUrls": {
-        "default": "https://altair.api.subscan.io"
-      },
-      "name": "Altair",
-      "ordering": 2,
-      "projectType": "HTTP"
-    },
-    {
       "baseUrl": "https://assethub-kusama.api.subscan.io",
       "baseUrls": {
         "default": "https://assethub-kusama.api.subscan.io"
       },
       "name": "Assethub-kusama",
-      "ordering": 3,
+      "ordering": 2,
       "projectType": "HTTP"
     },
     {
@@ -42,7 +33,7 @@
         "default": "https://assethub-paseo.api.subscan.io"
       },
       "name": "Assethub-paseo",
-      "ordering": 4,
+      "ordering": 3,
       "projectType": "HTTP"
     },
     {
@@ -51,7 +42,7 @@
         "default": "https://assethub-polkadot.api.subscan.io"
       },
       "name": "Assethub-polkadot",
-      "ordering": 5,
+      "ordering": 4,
       "projectType": "HTTP"
     },
     {
@@ -60,7 +51,7 @@
         "default": "https://assethub-westend.api.subscan.io"
       },
       "name": "Assethub-westend",
-      "ordering": 6,
+      "ordering": 5,
       "projectType": "HTTP"
     },
     {
@@ -69,7 +60,7 @@
         "default": "https://astar.api.subscan.io"
       },
       "name": "Astar",
-      "ordering": 7,
+      "ordering": 6,
       "projectType": "HTTP"
     },
     {
@@ -78,7 +69,7 @@
         "default": "https://autonomys.api.subscan.io"
       },
       "name": "Autonomys",
-      "ordering": 8,
+      "ordering": 7,
       "projectType": "HTTP"
     },
     {
@@ -87,7 +78,7 @@
         "default": "https://autonomys-chronos.api.subscan.io"
       },
       "name": "Autonomys-chronos",
-      "ordering": 9,
+      "ordering": 8,
       "projectType": "HTTP"
     },
     {
@@ -96,7 +87,7 @@
         "default": "https://avail.api.subscan.io"
       },
       "name": "Avail",
-      "ordering": 10,
+      "ordering": 9,
       "projectType": "HTTP"
     },
     {
@@ -105,7 +96,7 @@
         "default": "https://avail-turing.api.subscan.io"
       },
       "name": "Avail-turing",
-      "ordering": 11,
+      "ordering": 10,
       "projectType": "HTTP"
     },
     {
@@ -114,7 +105,7 @@
         "default": "https://bifrost.api.subscan.io"
       },
       "name": "Bifrost",
-      "ordering": 12,
+      "ordering": 11,
       "projectType": "HTTP"
     },
     {
@@ -123,7 +114,7 @@
         "default": "https://bridgehub-kusama.api.subscan.io"
       },
       "name": "Bridgehub-kusama",
-      "ordering": 13,
+      "ordering": 12,
       "projectType": "HTTP"
     },
     {
@@ -132,7 +123,7 @@
         "default": "https://bridgehub-polkadot.api.subscan.io"
       },
       "name": "Bridgehub-polkadot",
-      "ordering": 14,
+      "ordering": 13,
       "projectType": "HTTP"
     },
     {
@@ -141,7 +132,7 @@
         "default": "https://bridgehub-westend.api.subscan.io"
       },
       "name": "Bridgehub-westend",
-      "ordering": 15,
+      "ordering": 14,
       "projectType": "HTTP"
     },
     {
@@ -150,7 +141,7 @@
         "default": "https://canary.api.subscan.io"
       },
       "name": "Canary",
-      "ordering": 16,
+      "ordering": 15,
       "projectType": "HTTP"
     },
     {
@@ -159,25 +150,7 @@
         "default": "https://canary-matrix.api.subscan.io"
       },
       "name": "Canary-matrix",
-      "ordering": 17,
-      "projectType": "HTTP"
-    },
-    {
-      "baseUrl": "https://centrifuge.api.subscan.io",
-      "baseUrls": {
-        "default": "https://centrifuge.api.subscan.io"
-      },
-      "name": "Centrifuge",
-      "ordering": 18,
-      "projectType": "HTTP"
-    },
-    {
-      "baseUrl": "https://centrifuge-standalone-history.api.subscan.io",
-      "baseUrls": {
-        "default": "https://centrifuge-standalone-history.api.subscan.io"
-      },
-      "name": "Centrifuge-standalone-history",
-      "ordering": 19,
+      "ordering": 16,
       "projectType": "HTTP"
     },
     {
@@ -186,7 +159,7 @@
         "default": "https://collectives-polkadot.api.subscan.io"
       },
       "name": "Collectives-polkadot",
-      "ordering": 20,
+      "ordering": 17,
       "projectType": "HTTP"
     },
     {
@@ -195,7 +168,7 @@
         "default": "https://coretime-kusama.api.subscan.io"
       },
       "name": "Coretime-kusama",
-      "ordering": 21,
+      "ordering": 18,
       "projectType": "HTTP"
     },
     {
@@ -204,7 +177,7 @@
         "default": "https://coretime-polkadot.api.subscan.io"
       },
       "name": "Coretime-polkadot",
-      "ordering": 22,
+      "ordering": 19,
       "projectType": "HTTP"
     },
     {
@@ -213,7 +186,7 @@
         "default": "https://coretime-westend.api.subscan.io"
       },
       "name": "Coretime-westend",
-      "ordering": 23,
+      "ordering": 20,
       "projectType": "HTTP"
     },
     {
@@ -222,7 +195,7 @@
         "default": "https://creditcoin3.api.subscan.io"
       },
       "name": "Creditcoin3",
-      "ordering": 24,
+      "ordering": 21,
       "projectType": "HTTP"
     },
     {
@@ -231,7 +204,7 @@
         "default": "https://creditcoin3-dev.api.subscan.io"
       },
       "name": "Creditcoin3-dev",
-      "ordering": 25,
+      "ordering": 22,
       "projectType": "HTTP"
     },
     {
@@ -240,7 +213,7 @@
         "default": "https://creditcoin3-testnet.api.subscan.io"
       },
       "name": "Creditcoin3-testnet",
-      "ordering": 26,
+      "ordering": 23,
       "projectType": "HTTP"
     },
     {
@@ -249,7 +222,7 @@
         "default": "https://crust.api.subscan.io"
       },
       "name": "Crust",
-      "ordering": 27,
+      "ordering": 24,
       "projectType": "HTTP"
     },
     {
@@ -258,7 +231,7 @@
         "default": "https://crust-parachain.api.subscan.io"
       },
       "name": "Crust-parachain",
-      "ordering": 28,
+      "ordering": 25,
       "projectType": "HTTP"
     },
     {
@@ -267,7 +240,7 @@
         "default": "https://darwinia.api.subscan.io"
       },
       "name": "Darwinia",
-      "ordering": 29,
+      "ordering": 26,
       "projectType": "HTTP"
     },
     {
@@ -276,7 +249,7 @@
         "default": "https://energywebx.api.subscan.io"
       },
       "name": "Energywebx",
-      "ordering": 30,
+      "ordering": 27,
       "projectType": "HTTP"
     },
     {
@@ -285,7 +258,7 @@
         "default": "https://energywebx-testnet.api.subscan.io"
       },
       "name": "Energywebx-testnet",
-      "ordering": 31,
+      "ordering": 28,
       "projectType": "HTTP"
     },
     {
@@ -294,7 +267,7 @@
         "default": "https://enjin.api.subscan.io"
       },
       "name": "Enjin",
-      "ordering": 32,
+      "ordering": 29,
       "projectType": "HTTP"
     },
     {
@@ -303,7 +276,7 @@
         "default": "https://humanode.api.subscan.io"
       },
       "name": "Humanode",
-      "ordering": 33,
+      "ordering": 30,
       "projectType": "HTTP"
     },
     {
@@ -312,7 +285,7 @@
         "default": "https://kusama.api.subscan.io"
       },
       "name": "Kusama",
-      "ordering": 34,
+      "ordering": 31,
       "projectType": "HTTP"
     },
     {
@@ -321,7 +294,7 @@
         "default": "https://matrix.api.subscan.io"
       },
       "name": "Matrix",
-      "ordering": 35,
+      "ordering": 32,
       "projectType": "HTTP"
     },
     {
@@ -330,7 +303,7 @@
         "default": "https://midnight.api.subscan.io"
       },
       "name": "Midnight",
-      "ordering": 36,
+      "ordering": 33,
       "projectType": "HTTP"
     },
     {
@@ -339,7 +312,7 @@
         "default": "https://midnight-preprod.api.subscan.io"
       },
       "name": "Midnight-preprod",
-      "ordering": 37,
+      "ordering": 34,
       "projectType": "HTTP"
     },
     {
@@ -348,34 +321,7 @@
         "default": "https://midnight-preview.api.subscan.io"
       },
       "name": "Midnight-preview",
-      "ordering": 38,
-      "projectType": "HTTP"
-    },
-    {
-      "baseUrl": "https://moonbase.api.subscan.io",
-      "baseUrls": {
-        "default": "https://moonbase.api.subscan.io"
-      },
-      "name": "Moonbase",
-      "ordering": 39,
-      "projectType": "HTTP"
-    },
-    {
-      "baseUrl": "https://moonbeam.api.subscan.io",
-      "baseUrls": {
-        "default": "https://moonbeam.api.subscan.io"
-      },
-      "name": "Moonbeam",
-      "ordering": 40,
-      "projectType": "HTTP"
-    },
-    {
-      "baseUrl": "https://moonriver.api.subscan.io",
-      "baseUrls": {
-        "default": "https://moonriver.api.subscan.io"
-      },
-      "name": "Moonriver",
-      "ordering": 41,
+      "ordering": 35,
       "projectType": "HTTP"
     },
     {
@@ -384,7 +330,7 @@
         "default": "https://mythos.api.subscan.io"
       },
       "name": "Mythos",
-      "ordering": 42,
+      "ordering": 36,
       "projectType": "HTTP"
     },
     {
@@ -393,7 +339,7 @@
         "default": "https://paseo.api.subscan.io"
       },
       "name": "Paseo",
-      "ordering": 43,
+      "ordering": 37,
       "projectType": "HTTP"
     },
     {
@@ -402,7 +348,7 @@
         "default": "https://peaq.api.subscan.io"
       },
       "name": "Peaq",
-      "ordering": 44,
+      "ordering": 38,
       "projectType": "HTTP"
     },
     {
@@ -411,7 +357,7 @@
         "default": "https://people-kusama.api.subscan.io"
       },
       "name": "People-kusama",
-      "ordering": 45,
+      "ordering": 39,
       "projectType": "HTTP"
     },
     {
@@ -420,7 +366,7 @@
         "default": "https://people-polkadot.api.subscan.io"
       },
       "name": "People-polkadot",
-      "ordering": 46,
+      "ordering": 40,
       "projectType": "HTTP"
     },
     {
@@ -429,7 +375,7 @@
         "default": "https://people-westend.api.subscan.io"
       },
       "name": "People-westend",
-      "ordering": 47,
+      "ordering": 41,
       "projectType": "HTTP"
     },
     {
@@ -438,7 +384,7 @@
         "default": "https://polymesh.api.subscan.io"
       },
       "name": "Polymesh",
-      "ordering": 48,
+      "ordering": 42,
       "projectType": "HTTP"
     },
     {
@@ -447,7 +393,7 @@
         "default": "https://polymesh-testnet.api.subscan.io"
       },
       "name": "Polymesh-testnet",
-      "ordering": 49,
+      "ordering": 43,
       "projectType": "HTTP"
     },
     {
@@ -456,7 +402,7 @@
         "default": "https://shibuya.api.subscan.io"
       },
       "name": "Shibuya",
-      "ordering": 50,
+      "ordering": 44,
       "projectType": "HTTP"
     },
     {
@@ -465,7 +411,7 @@
         "default": "https://shiden.api.subscan.io"
       },
       "name": "Shiden",
-      "ordering": 51,
+      "ordering": 45,
       "projectType": "HTTP"
     },
     {
@@ -474,7 +420,7 @@
         "default": "https://sxt.api.subscan.io"
       },
       "name": "Sxt",
-      "ordering": 52,
+      "ordering": 46,
       "projectType": "HTTP"
     },
     {
@@ -483,7 +429,7 @@
         "default": "https://vara.api.subscan.io"
       },
       "name": "Vara",
-      "ordering": 53,
+      "ordering": 47,
       "projectType": "HTTP"
     },
     {
@@ -492,7 +438,7 @@
         "default": "https://vflow.api.subscan.io"
       },
       "name": "Vflow",
-      "ordering": 54,
+      "ordering": 48,
       "projectType": "HTTP"
     },
     {
@@ -501,7 +447,7 @@
         "default": "https://vflow-testnet.api.subscan.io"
       },
       "name": "Vflow-testnet",
-      "ordering": 55,
+      "ordering": 49,
       "projectType": "HTTP"
     },
     {
@@ -510,7 +456,7 @@
         "default": "https://westend.api.subscan.io"
       },
       "name": "Westend",
-      "ordering": 56,
+      "ordering": 50,
       "projectType": "HTTP"
     },
     {
@@ -519,7 +465,7 @@
         "default": "https://zkverify.api.subscan.io"
       },
       "name": "Zkverify",
-      "ordering": 57,
+      "ordering": 51,
       "projectType": "HTTP"
     },
     {
@@ -528,7 +474,7 @@
         "default": "https://zkverify-testnet.api.subscan.io"
       },
       "name": "Zkverify-testnet",
-      "ordering": 58,
+      "ordering": 52,
       "projectType": "HTTP"
     }
   ],

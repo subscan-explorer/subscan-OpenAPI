@@ -1362,7 +1362,6 @@ definitions:
         type: integer
       system_tx_count_by_variant:
         additionalProperties:
-          format: int64
           type: integer
         type: object
       unique_cardano_address_count:
@@ -5469,49 +5468,6 @@ definitions:
           type: string
         type: array
     type: object
-  internal_server_http.treasuryCouncilCollectiveProposalParam:
-    properties:
-      proposal_hash:
-        minLength: 0
-        type: string
-      proposal_id:
-        minimum: 0
-        type: integer
-    type: object
-  internal_server_http.treasuryCouncilCollectiveProposalsParam:
-    properties:
-      page:
-        description: Page number, starting from 0
-        example: 0
-        minimum: 0
-        type: integer
-      row:
-        description: Data size per page
-        example: 10
-        maximum: 100
-        minimum: 1
-        type: integer
-    type: object
-  internal_server_http.treasuryCouncilCollectiveVotesParam:
-    properties:
-      page:
-        description: Page number, starting from 0
-        example: 0
-        minimum: 0
-        type: integer
-      proposal_hash:
-        minLength: 0
-        type: string
-      proposal_id:
-        minimum: 0
-        type: integer
-      row:
-        description: Data size per page
-        example: 10
-        maximum: 100
-        minimum: 1
-        type: integer
-    type: object
   internal_server_http.treasuryProposalParams:
     properties:
       proposal_id:
@@ -7310,7 +7266,6 @@ definitions:
           $ref: '#/definitions/subscan_internal_model.ReferendumStatisticsOriginsJson'
         type: array
       originsCount:
-        format: int64
         type: integer
       voting_total:
         type: integer
@@ -8279,7 +8234,6 @@ definitions:
           $ref: '#/definitions/subscan_internal_model.ReferendumStatisticsOriginsJson'
         type: array
       originsCount:
-        format: int64
         type: integer
       referendum_locked:
         type: string
@@ -8295,7 +8249,6 @@ definitions:
   subscan_internal_model.ReferendumStatisticsOriginsJson:
     properties:
       count:
-        format: int64
         type: integer
       id:
         type: integer
@@ -9044,103 +8997,6 @@ definitions:
         type: string
       to_account_display:
         $ref: '#/definitions/subscan_internal_model.AccountDisplay'
-    type: object
-  subscan_internal_model.TreasuryCouncilCollectiveProposalDetailsJson:
-    properties:
-      account:
-        $ref: '#/definitions/subscan_internal_model.AccountDisplay'
-      beneficiary:
-        $ref: '#/definitions/subscan_internal_model.AccountDisplay'
-      beneficiary_amount:
-        type: string
-      call:
-        type: string
-      created_block:
-        type: integer
-      created_block_timestamp:
-        type: integer
-      executed_success:
-        type: boolean
-      module:
-        type: string
-      "no":
-        type: integer
-      param:
-        items:
-          $ref: '#/definitions/subscan_internal_model.ExtrinsicParam'
-        type: array
-      proposal_hash:
-        type: string
-      proposal_id:
-        type: integer
-      status:
-        type: string
-      threshold:
-        type: integer
-      timeline:
-        items:
-          $ref: '#/definitions/subscan_internal_model.TimelineJson'
-        type: array
-      treasury_id:
-        type: integer
-      treasury_spend:
-        items:
-          $ref: '#/definitions/subscan_internal_model.TreasurySpend'
-        type: array
-      treasury_type:
-        type: string
-      updated_block:
-        type: integer
-      "yes":
-        type: integer
-    type: object
-  subscan_internal_model.TreasuryCouncilCollectiveProposalJson:
-    properties:
-      account:
-        $ref: '#/definitions/subscan_internal_model.AccountDisplay'
-      call:
-        type: string
-      created_block:
-        type: integer
-      created_block_timestamp:
-        type: integer
-      executed_success:
-        type: boolean
-      module:
-        type: string
-      "no":
-        type: integer
-      proposal_hash:
-        type: string
-      proposal_id:
-        type: integer
-      status:
-        type: string
-      threshold:
-        type: integer
-      treasury_id:
-        type: integer
-      treasury_type:
-        type: string
-      "yes":
-        type: integer
-    type: object
-  subscan_internal_model.TreasuryCouncilCollectiveVoteJson:
-    properties:
-      account:
-        $ref: '#/definitions/subscan_internal_model.AccountDisplay'
-      block_num:
-        type: integer
-      event_index:
-        type: string
-      extrinsic_index:
-        type: string
-      passed:
-        type: boolean
-      proposal_hash:
-        type: string
-      voting_time:
-        type: integer
     type: object
   subscan_internal_model.TreasuryProposalDetailJson:
     properties:
@@ -19351,137 +19207,6 @@ paths:
       - referendum
       - vote
       - council
-  /api/scan/treasury_council_collective/proposal:
-    post:
-      consumes:
-      - application/json
-      description: |-
-        Returns details for one treasury council collective proposal.
-        This API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame
-      parameters:
-      - description: params
-        in: body
-        name: params
-        required: true
-        schema:
-          $ref: '#/definitions/internal_server_http.treasuryCouncilCollectiveProposalParam'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/internal_server_http.J'
-            - properties:
-                data:
-                  properties:
-                    info:
-                      $ref: '#/definitions/subscan_internal_model.TreasuryCouncilCollectiveProposalDetailsJson'
-                  type: object
-              type: object
-      summary: Get treasury council collective proposal details
-      tags:
-      - Governance
-      x-synonyms:
-      - treasury
-      - council
-      - collective
-      - governance
-      - scan
-      - proposal
-      - referendum
-      - vote
-  /api/scan/treasury_council_collective/proposals:
-    post:
-      consumes:
-      - application/json
-      description: |-
-        Returns a paginated treasury council collective proposal list.
-        This API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame
-      parameters:
-      - description: params
-        in: body
-        name: params
-        required: true
-        schema:
-          $ref: '#/definitions/internal_server_http.treasuryCouncilCollectiveProposalsParam'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/internal_server_http.J'
-            - properties:
-                data:
-                  properties:
-                    count:
-                      type: integer
-                    list:
-                      items:
-                        $ref: '#/definitions/subscan_internal_model.TreasuryCouncilCollectiveProposalJson'
-                      type: array
-                  type: object
-              type: object
-      summary: List treasury council collective proposals
-      tags:
-      - Governance
-      x-synonyms:
-      - treasury
-      - council
-      - collective
-      - governance
-      - scan
-      - proposals
-      - referendum
-      - vote
-  /api/scan/treasury_council_collective/votes:
-    post:
-      consumes:
-      - application/json
-      description: |-
-        Returns paginated vote records for one treasury council collective proposal.
-        This API only supports networks with treasuryCouncilCollective(moonbeam/moonriver/moonbase) frame
-      parameters:
-      - description: params
-        in: body
-        name: params
-        required: true
-        schema:
-          $ref: '#/definitions/internal_server_http.treasuryCouncilCollectiveVotesParam'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/internal_server_http.J'
-            - properties:
-                data:
-                  properties:
-                    count:
-                      type: integer
-                    list:
-                      items:
-                        $ref: '#/definitions/subscan_internal_model.TreasuryCouncilCollectiveVoteJson'
-                      type: array
-                  type: object
-              type: object
-      summary: List treasury council collective votes
-      tags:
-      - Governance
-      x-synonyms:
-      - treasury
-      - council
-      - collective
-      - vote
-      - governance
-      - scan
-      - votes
-      - referendum
   /api/scan/treasury_spend/proposal:
     post:
       consumes:

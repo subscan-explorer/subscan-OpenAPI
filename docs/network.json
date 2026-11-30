@@ -1,17 +1,4 @@
 {
-  "altair": {
-    "api_domains": [
-      "altair"
-    ],
-    "backend_service_name": "subscan-altair",
-    "db_name": "subscan_altair",
-    "is_archive": true,
-    "network_node": "altair",
-    "type": "mainnet",
-    "ui_domains": [
-      "altair"
-    ]
-  },
   "assethub-paseo": {
     "api_domains": [
       "assethub-paseo"
@@ -142,32 +129,6 @@
     "type": "testnet",
     "ui_domains": [
       "bridgehub-westend"
-    ]
-  },
-  "centrifuge": {
-    "api_domains": [
-      "centrifuge-standalone-history"
-    ],
-    "backend_service_name": "subscan-centrifuge",
-    "db_name": "subscan_centrifuge",
-    "is_archive": true,
-    "network_node": "centrifuge",
-    "type": "mainnet",
-    "ui_domains": [
-      "centrifuge-standalone-history"
-    ]
-  },
-  "centrifuge-parachain": {
-    "api_domains": [
-      "centrifuge"
-    ],
-    "backend_service_name": "subscan-centrifuge-parachain",
-    "db_name": "subscan_centrifuge_parachain",
-    "is_archive": true,
-    "network_node": "centrifuge-parachain",
-    "type": "mainnet",
-    "ui_domains": [
-      "centrifuge"
     ]
   },
   "collectives": {
@@ -421,45 +382,6 @@
     "type": "testnet",
     "ui_domains": [
       "midnight-preview"
-    ]
-  },
-  "moonbase": {
-    "api_domains": [
-      "moonbase"
-    ],
-    "backend_service_name": "subscan-moonbase",
-    "db_name": "subscan_moonbase",
-    "is_archive": true,
-    "network_node": "moonbase",
-    "type": "testnet",
-    "ui_domains": [
-      "moonbase"
-    ]
-  },
-  "moonbeam": {
-    "api_domains": [
-      "moonbeam"
-    ],
-    "backend_service_name": "subscan-moonbeam",
-    "db_name": "subscan_moonbeam",
-    "is_archive": true,
-    "network_node": "moonbeam",
-    "type": "mainnet",
-    "ui_domains": [
-      "moonbeam"
-    ]
-  },
-  "moonriver": {
-    "api_domains": [
-      "moonriver"
-    ],
-    "backend_service_name": "subscan-moonriver",
-    "db_name": "subscan_moonriver",
-    "is_archive": true,
-    "network_node": "moonriver",
-    "type": "mainnet",
-    "ui_domains": [
-      "moonriver"
     ]
   },
   "mythos": {

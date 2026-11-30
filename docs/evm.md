@@ -1,4 +1,4 @@
-Verifying your smart contract source code increases transparency and trust in your project. This guide outlines how to verify contracts on Subscan (applicable to Darwinia, Moonbeam, Astar, etc.), specifically focusing on how **Remix users** can modify the generated Metadata JSON to meet Subscan's verification requirements.
+Verifying your smart contract source code increases transparency and trust in your project. This guide outlines how to verify contracts on Subscan (applicable to Darwinia, Astar, etc.), specifically focusing on how **Remix users** can modify the generated Metadata JSON to meet Subscan's verification requirements.
 
 ### 📍 Example Context
 
