@@ -1149,7 +1149,7 @@ const docTemplate = `{
         },
         "/api/scan/bounties/child": {
             "post": {
-                "description": "On Asset Hub, independently created child bounties with reused numbers are counted separately. Earlier Relay rows have index \"\u003cparent\u003e-\u003cchild\u003e@relay-\u003ccreation event ID\u003e\" and their own timeline.\nEach row includes beneficiary and curator account displays; proposer remains an alias of beneficiary for compatibility.\nReturns a paginated child-bounty list, optionally filtered by parent bounty ID and status.\nOmitting bounties_id (or passing 0) returns child bounties of every parent.\nThis API only supports networks with childbounties frame",
+                "description": "On Asset Hub, independently created child bounties with reused numbers are counted separately. Earlier Relay rows have index \"\u003cparent\u003e-\u003cchild\u003e@relay-\u003ccreation event ID\u003e\" and their own timeline.\nEach row includes beneficiary and curator account displays; proposer remains an alias of beneficiary for compatibility.\nReturns a paginated child-bounty list, optionally filtered by parent bounty ID and status.\nOmitting bounties_id (or passing 0) returns child bounties of every parent.\nThis API only supports networks with childbounties frame\nNullable gross_value and curator_fee are allocation/configured-fee evidence; beneficiary_payout is a confirmed payment. amount_asset describes their base units. Unknown values and unclaimed payouts are null; existing amount is unchanged.",
                 "consumes": [
                     "application/json"
                 ],
@@ -8226,7 +8226,7 @@ const docTemplate = `{
         },
         "/api/scan/multiasset_bounties/child": {
             "post": {
-                "description": "Returns a paginated local multiasset child-bounty list for one parent bounty index. Omitting bounties_id or passing null queries parent 0, preserving existing clients.\nSet all_parents=true and omit bounties_id to list every parent. Combining all_parents=true with a non-null bounties_id returns a parameter error.\nThis API only supports networks with multiassetbounties frame",
+                "description": "Returns a paginated local multiasset child-bounty list for one parent bounty index. Omitting bounties_id or passing null queries parent 0, preserving existing clients.\nSet all_parents=true and omit bounties_id to list every parent. Combining all_parents=true with a non-null bounties_id returns a parameter error.\nThis API only supports networks with multiassetbounties frame\nNullable gross_value and curator_fee are allocation/configured-fee evidence; beneficiary_payout is a confirmed payment. amount_asset describes their base units. Unknown values and unclaimed payouts are null; existing amount is unchanged.",
                 "consumes": [
                     "application/json"
                 ],
@@ -24572,14 +24572,44 @@ const docTemplate = `{
                 }
             }
         },
+        "subscan_internal_model.ChildBountyAmountAsset": {
+            "type": "object",
+            "properties": {
+                "decimals": {
+                    "type": "integer"
+                },
+                "para_id": {
+                    "type": "integer"
+                },
+                "raw": {},
+                "symbol": {
+                    "type": "string"
+                },
+                "token_unique_id": {
+                    "type": "string"
+                }
+            }
+        },
         "subscan_internal_model.ChildBountySampleJson": {
             "type": "object",
             "properties": {
                 "amount": {
                     "type": "string"
                 },
+                "amount_asset": {
+                    "description": "AmountAsset identifies the unit of all three breakdown fields, independent of legacy amount.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/subscan_internal_model.ChildBountyAmountAsset"
+                        }
+                    ]
+                },
                 "beneficiary": {
                     "$ref": "#/definitions/subscan_internal_model.AccountDisplay"
+                },
+                "beneficiary_payout": {
+                    "type": "string",
+                    "x-nullable": true
                 },
                 "child_index": {
                     "description": "ChildIndex is the child bounty index within its parent.",
@@ -24587,6 +24617,14 @@ const docTemplate = `{
                 },
                 "curator": {
                     "$ref": "#/definitions/subscan_internal_model.AccountDisplay"
+                },
+                "curator_fee": {
+                    "type": "string",
+                    "x-nullable": true
+                },
+                "gross_value": {
+                    "type": "string",
+                    "x-nullable": true
                 },
                 "index": {
                     "type": "string"

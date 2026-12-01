@@ -6528,17 +6528,43 @@ definitions:
       log_type:
         type: string
     type: object
+  subscan_internal_model.ChildBountyAmountAsset:
+    properties:
+      decimals:
+        type: integer
+      para_id:
+        type: integer
+      raw: {}
+      symbol:
+        type: string
+      token_unique_id:
+        type: string
+    type: object
   subscan_internal_model.ChildBountySampleJson:
     properties:
       amount:
         type: string
+      amount_asset:
+        allOf:
+        - $ref: '#/definitions/subscan_internal_model.ChildBountyAmountAsset'
+        description: AmountAsset identifies the unit of all three breakdown fields,
+          independent of legacy amount.
       beneficiary:
         $ref: '#/definitions/subscan_internal_model.AccountDisplay'
+      beneficiary_payout:
+        type: string
+        x-nullable: true
       child_index:
         description: ChildIndex is the child bounty index within its parent.
         type: integer
       curator:
         $ref: '#/definitions/subscan_internal_model.AccountDisplay'
+      curator_fee:
+        type: string
+        x-nullable: true
+      gross_value:
+        type: string
+        x-nullable: true
       index:
         type: string
       parent_bounty_id:
@@ -11380,6 +11406,7 @@ paths:
         Returns a paginated child-bounty list, optionally filtered by parent bounty ID and status.
         Omitting bounties_id (or passing 0) returns child bounties of every parent.
         This API only supports networks with childbounties frame
+        Nullable gross_value and curator_fee are allocation/configured-fee evidence; beneficiary_payout is a confirmed payment. amount_asset describes their base units. Unknown values and unclaimed payouts are null; existing amount is unchanged.
       parameters:
       - description: params
         in: body
@@ -16192,6 +16219,7 @@ paths:
         Returns a paginated local multiasset child-bounty list for one parent bounty index. Omitting bounties_id or passing null queries parent 0, preserving existing clients.
         Set all_parents=true and omit bounties_id to list every parent. Combining all_parents=true with a non-null bounties_id returns a parameter error.
         This API only supports networks with multiassetbounties frame
+        Nullable gross_value and curator_fee are allocation/configured-fee evidence; beneficiary_payout is a confirmed payment. amount_asset describes their base units. Unknown values and unclaimed payouts are null; existing amount is unchanged.
       parameters:
       - description: params
         in: body
