@@ -1146,7 +1146,7 @@
         },
         "/api/scan/bounties/child": {
             "post": {
-                "description": "Each row includes beneficiary and curator account displays; proposer remains an alias of beneficiary for compatibility.\nReturns a paginated child-bounty list, optionally filtered by parent bounty ID and status.\nOmitting bounties_id (or passing 0) returns child bounties of every parent.\nThis API only supports networks with childbounties frame",
+                "description": "On Asset Hub, independently created child bounties with reused numbers are counted separately. Earlier Relay rows have index \"\u003cparent\u003e-\u003cchild\u003e@relay-\u003ccreation event ID\u003e\" and their own timeline.\nEach row includes beneficiary and curator account displays; proposer remains an alias of beneficiary for compatibility.\nReturns a paginated child-bounty list, optionally filtered by parent bounty ID and status.\nOmitting bounties_id (or passing 0) returns child bounties of every parent.\nThis API only supports networks with childbounties frame",
                 "consumes": [
                     "application/json"
                 ],
@@ -24589,7 +24589,7 @@
                     "type": "string"
                 },
                 "parent_bounty_id": {
-                    "description": "ParentBountyID is the parent bounty index (also encoded in Index as \"\u003cparent\u003e-\u003cchild\u003e\").",
+                    "description": "ParentBountyID is the parent bounty index (also encoded at the start of Index).",
                     "type": "integer"
                 },
                 "proposer": {

@@ -6542,8 +6542,8 @@ definitions:
       index:
         type: string
       parent_bounty_id:
-        description: ParentBountyID is the parent bounty index (also encoded in Index
-          as "<parent>-<child>").
+        description: ParentBountyID is the parent bounty index (also encoded at the
+          start of Index).
         type: integer
       proposer:
         allOf:
@@ -11375,6 +11375,7 @@ paths:
       consumes:
       - application/json
       description: |-
+        On Asset Hub, independently created child bounties with reused numbers are counted separately. Earlier Relay rows have index "<parent>-<child>@relay-<creation event ID>" and their own timeline.
         Each row includes beneficiary and curator account displays; proposer remains an alias of beneficiary for compatibility.
         Returns a paginated child-bounty list, optionally filtered by parent bounty ID and status.
         Omitting bounties_id (or passing 0) returns child bounties of every parent.
