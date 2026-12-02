@@ -42,9 +42,11 @@ class NetworkDocsTests(unittest.TestCase):
                 "ui_domains": ["creditcoin"],
             },
             "statemine": {"type": "mainnet", "api_domains": ["assethub-kusama"]},
+            "avail-turing-infinity": {"type": "testnet", "api_domains": ["avail-turing"]},
         })
         self.assertEqual(endpoints, [
             {"name": "Assethub-kusama", "domain": "assethub-kusama", "status": "live"},
+            {"name": "Avail-turing", "domain": "avail-turing", "status": "test"},
             {"name": "Creditcoin-cc3", "domain": "creditcoin3", "status": "live"},
         ])
 

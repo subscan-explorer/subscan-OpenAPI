@@ -71,13 +71,13 @@
       "avail"
     ]
   },
-  "avail-turing": {
+  "avail-turing-infinity": {
     "api_domains": [
       "avail-turing"
     ],
-    "backend_service_name": "subscan-avail-turing",
-    "db_name": "subscan_avail_turing",
-    "network_node": "avail-turing",
+    "backend_service_name": "subscan-avail-turing-infinity",
+    "db_name": "subscan_avail_turing_infinity",
+    "network_node": "avail-turing-infinity",
     "type": "testnet",
     "ui_domains": [
       "avail-turing"

@@ -14,6 +14,7 @@ LEGACY_DOMAINS = {
 
 # Deployment identifiers differ from the names already used in the API guide.
 NETWORK_NAMES = {
+    "avail-turing-infinity": "avail-turing",
     "statemine": "assethub-kusama",
     "statemint": "assethub-polkadot",
     "darwinia2": "darwinia",

@@ -15194,7 +15194,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: This API is only available for bifrost/bifrost-kusama network.
+      description: Returns liquid staking operations on Bifrost Polkadot.
       parameters:
       - description: params
         in: body

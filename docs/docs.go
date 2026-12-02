@@ -6664,7 +6664,7 @@ const docTemplate = `{
         },
         "/api/scan/liquidstaking/operations": {
             "post": {
-                "description": "This API is only available for bifrost/bifrost-kusama network.",
+                "description": "Returns liquid staking operations on Bifrost Polkadot.",
                 "consumes": [
                     "application/json"
                 ],

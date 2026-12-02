@@ -795,7 +795,7 @@
       "title": "LiquidStaking operation record list",
       "url": "/api-36911050",
       "category": "Bifrost",
-      "description": "This API is only available for bifrost/bifrost-kusama network.",
+      "description": "Returns liquid staking operations on Bifrost Polkadot.",
       "text": "POST /api/scan/liquidstaking/operations [\"liquidstaking\",\"operation\",\"record\",\"bifrost\",\"scan\",\"operations\"] address  module  page Page number, starting from 0 row Data size per page code  data count  list account account_index  address Current network account display  evm_address  evm_contract contract_name  verify_source  identity  judgements index  judgement  merkle address_type  tag_name  tag_subtype  tag_type  parent Parent account address  display  identity  sub_symbol  people display  identity  judgements  parent  block_num  block_timestamp  event_id  event_index  extrinsic_index  id  module_id  param name  raw_value  type  type_name  value  message "
     },
     {
