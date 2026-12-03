@@ -102,9 +102,14 @@ In the existing Apidog project:
    entry per supported host; do not repeatedly import the entire inventory.
    Unpublishing retired entries does not require deleting internal environments.
 3. Keep Copy Page and llms.txt enabled, and enable the public documentation MCP.
-4. Use `landing.html` as the custom homepage. Paste `site-search.css` and
-   `site-search.js` into the site's Custom CSS and JavaScript settings, preserving
-   other existing customization. The script fetches the mirrored public index
+4. The workflow synchronizes `landing.html` to the existing custom HTML homepage
+   at `support.subscan.io` (site `384478`) after the Markdown sync. It verifies the
+   site identity and HTML mode before writing, preserves the other homepage
+   settings, skips identical content, and reads the saved HTML back. The token's
+   account also needs permission to edit this documentation site. For the initial
+   search setup, paste `site-search.css` and `site-search.js` into the site's Custom
+   CSS and JavaScript settings, preserving other existing customization; the HTML
+   sync does not manage those settings. The script fetches the mirrored public index
    only when a reader searches; matching stays in the browser and sends no
    query text, API credentials, or analytics to a third party.
 
@@ -129,9 +134,12 @@ branch against the live project, dispatch with `test_import=true`; this writes
 real Apidog data but does not mirror the branch into the public repository.
 If every tutorial already matches, this explicit test rewrites one document with
 identical content and reads it back to exercise Markdown write permission.
-For a read-only comparison, dispatch with `check_markdown=true` on the desired
-branch (including `master`): both the API write and Git mirror are skipped.
-Production and test imports share a project-level concurrency lock. PRs run
+`test_import` only tests API and Markdown imports; homepage writes run in the
+normal `master` sync. For a read-only comparison, dispatch with
+`check_markdown=true` or `check_homepage=true` on the desired branch (including
+`master`): all publishing and the Git mirror are skipped. `check_homepage` takes
+precedence if both checks are selected. Production, test imports, and read-only
+checks share a project-level concurrency lock. PRs run
 validation without the token. Workflow runs are serialized per branch without cancelling an
 in-flight import. The existing Slack failure notification remains in place.
 
@@ -153,7 +161,17 @@ npm --prefix docs/api test
 ```
 
 Review the generated diff because `gen-doc.py` also maintains existing Swagger
-contract patches. For a new public tutorial, first create/publish its target in
+contract patches.
+
+The data MCP setup guide lives in `Tutorial.md` under **AI assistants**, so the
+existing Tutorial URL, Markdown export, documentation MCP, and `llms.txt` entry
+remain the discovery path. `MCP.md` is a repository reference, not a separate
+published page. Keep the data MCP guide marked **pending rollout** until the
+paid-only gateway and backend have passed live end-to-end verification, then
+update the status in both files and the homepage copy. The normal `master` docs
+workflow publishes the homepage HTML along with the API and Markdown updates.
+
+For a new public tutorial, first create/publish its target in
 Apidog, add the existing title/URL mapping to `public-routes.json`, and include its
 content in the bundle generator. Sync never creates new public pages implicitly.
 
@@ -163,6 +181,8 @@ With `APIDOG_ACCESS_TOKEN` and `APIDOG_PROJECT_ID=384478` in the environment and
 ```bash
 node .github/scripts/apidog/sync-markdown.cjs --check
 node .github/scripts/apidog/sync-markdown.cjs --apply
+node .github/scripts/apidog/sync-homepage.cjs --check
+node .github/scripts/apidog/sync-homepage.cjs --apply
 ```
 
 Each CLI call times out after 60 seconds. Failed writes are not retried
@@ -171,7 +191,7 @@ Partial updates are possible if a later document fails; the workflow reports a
 failure and the read-back check identifies the failed target.
 
 References: [OpenAPI import](https://openapi.apidog.io/api-7312738),
-[official Markdown CLI commands](https://docs.apidog.com/apidog-cli-commands-options-609656m0),
+[official Apidog CLI commands](https://docs.apidog.com/apidog-cli-commands-options-609656m0),
 [external edit permission requirements](https://docs.apidog.com/ai-branch).
 
 Repository updates, source import, and publication are separate checks. Verify

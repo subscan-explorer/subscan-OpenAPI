@@ -269,16 +269,95 @@ The keyboard shortcut is **Ctrl/Cmd + Shift + K**. The sidebar's search remains 
 
 ## AI assistants
 
-The public documentation can provide context to an AI coding assistant:
+Subscan offers two different MCP uses: reading API documentation and calling the
+chain-data APIs. Use the documentation MCP to learn how an API works; use the
+network's data MCP to execute a query once that endpoint is enabled.
 
-- Click **MCP** in the documentation to obtain the configuration for this public documentation site. Use the
-  site's generated configuration rather than inventing a site ID. The documentation MCP supplies API definitions
-  and examples; authenticate actual Subscan requests separately with your own API key.
-- Provide [llms.txt](https://support.subscan.io/llms.txt) so an assistant can discover the published pages.
-- Add `.md` to a page URL to read its Markdown version, or use **Copy Page** to supply the current page as text.
+### Read API documentation
 
-The public documentation MCP does not require your Subscan API key. Keep real API keys out of AI prompts and copied
-configuration. If your assistant cannot fetch a page, paste its **Copy Page** Markdown instead.
+- Click **MCP** in the documentation to obtain the configuration for this public
+  documentation site. Use the site's generated configuration rather than inventing
+  a site ID. This documentation MCP supplies API definitions and examples; it does
+  not execute chain-data queries on your behalf.
+- Provide [llms.txt](https://support.subscan.io/llms.txt) so an assistant can discover
+  published pages, including this Tutorial. It is a documentation index, not an MCP
+  server URL or an API endpoint.
+- Add `.md` to a documentation page URL to read its Markdown version, or use
+  **Copy Page** to supply the current page as text.
+
+The public documentation MCP does not require your Subscan API key. If your
+assistant cannot fetch a page, paste its **Copy Page** Markdown instead.
+
+### Query chain data with MCP — pending rollout
+
+> **Pending rollout:** the data MCP backend and its paid-access gateway restriction
+> must be deployed and verified before use. The connection values below describe
+> the planned service, not a currently verified live endpoint. Until rollout is
+> confirmed, use the existing HTTP APIs described above.
+
+The data MCP adapter exposes the existing Swagger-documented APIs as tools. It
+returns the original API data, without generating an AI analysis. Internal and
+undocumented APIs are not exposed.
+
+After the endpoint is enabled, add a remote MCP server in a client that supports
+Streamable HTTP and custom request headers:
+
+| Client setting | Value |
+| --- | --- |
+| Transport | Streamable HTTP |
+| Server URL, using Polkadot as an example | `https://polkadot.api.subscan.io/mcp` |
+| Authentication header | `X-API-Key: <your-paid-Subscan-API-key>` |
+| Network selection | Use the correct network's API host from the [endpoint list](https://support.subscan.io/doc-361776#api-endpoints); keep the `/mcp` path. |
+
+Configure the real key through your client's private header or secret settings,
+not in an AI prompt, shared configuration, or repository. Use a direct Subscan
+paid-plan key from the [API Service page](https://pro.subscan.io/api_service).
+PubFi Bearer credentials and the documentation site's MCP configuration do not
+provide access to this endpoint. There is no OAuth login flow or separate `/sse`
+URL. Free-plan keys receive 403 for every data MCP operation, including tool
+listing; missing, invalid, and expired keys are also rejected.
+
+#### Discover and call tools
+
+The client handles MCP initialization. It then uses `tools/list` to discover the
+available tools and their input schemas, following `nextCursor` until it is empty.
+Use those descriptions and schemas as the source for tool selection and arguments;
+there is no separate hand-maintained list of AI interfaces.
+
+For example, `POST /api/scan/block` becomes `post_api_scan_block`. Pass the HTTP
+body fields directly as tool arguments, without an extra `params` wrapper:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "post_api_scan_block",
+    "arguments": {"block_num": 123}
+  }
+}
+```
+
+A client may instead let you ask, "Get block 123 on Polkadot." The model chooses
+and calls the tool; the MCP service itself does not interpret natural language.
+The connection's API host selects the network. A listed tool can still be
+unavailable on that network and return the original HTTP error.
+
+#### Read results and respect limits
+
+- Results contain the original HTTP response as JSON text in `result.content`.
+  Inspect `result.isError` and the API's `code` and `message` before using `data`.
+  Nonzero API codes and HTTP non-2xx responses are tool failures, even if the outer
+  MCP request completes with HTTP 200. Gateway authentication or rate-limit
+  failures can reject the HTTP request before it reaches MCP.
+- Preserve large integer precision when reading balances and amounts. Follow the
+  field's documented units and decimal scale rather than assuming a display value.
+- Existing API pagination, timeouts, rate limits, and request quotas apply.
+  Initialization and tool discovery also count toward request quotas. On 429,
+  honor `Retry-After` when present instead of retrying immediately.
+- MCP request bodies are limited to 1 MiB and buffered API responses to 16 MiB.
+  Reduce the page size or narrow the query if the response is too large.
 
 ## Further reading
 
