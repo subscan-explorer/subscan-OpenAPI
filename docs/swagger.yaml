@@ -19889,7 +19889,9 @@ paths:
       consumes:
       - application/json
       description: '**PRO API**: Requires a [Pro plan](http://pro.subscan.io/). Returns
-        paginated XCM messages with protocol, status, asset, and block-range filters.'
+        paginated XCM messages with protocol, status, asset, and block-range filters.
+        Address queries include top-level receiving-side bridge records. Without an
+        address or bridge_type filter, receiving-side bridge copies are excluded.'
       parameters:
       - description: params
         in: body
@@ -20753,7 +20755,9 @@ paths:
       consumes:
       - application/json
       description: '**PRO API**: Requires a Pro plan. Returns paginated XCM messages
-        with protocol, status, asset, and block-range filters.'
+        with protocol, status, asset, and block-range filters. Address queries include
+        top-level receiving-side bridge records. Without an address or bridge_type
+        filter, receiving-side bridge copies are excluded.'
       parameters:
       - description: params
         in: body

@@ -13727,7 +13727,7 @@ const docTemplate = `{
         },
         "/api/scan/xcm/list": {
             "post": {
-                "description": "**PRO API**: Requires a [Pro plan](http://pro.subscan.io/). Returns paginated XCM messages with protocol, status, asset, and block-range filters.",
+                "description": "**PRO API**: Requires a [Pro plan](http://pro.subscan.io/). Returns paginated XCM messages with protocol, status, asset, and block-range filters. Address queries include top-level receiving-side bridge records. Without an address or bridge_type filter, receiving-side bridge copies are excluded.",
                 "consumes": [
                     "application/json"
                 ],
@@ -15032,7 +15032,7 @@ const docTemplate = `{
         },
         "/api/v2/scan/xcm/list": {
             "post": {
-                "description": "**PRO API**: Requires a Pro plan. Returns paginated XCM messages with protocol, status, asset, and block-range filters.",
+                "description": "**PRO API**: Requires a Pro plan. Returns paginated XCM messages with protocol, status, asset, and block-range filters. Address queries include top-level receiving-side bridge records. Without an address or bridge_type filter, receiving-side bridge copies are excluded.",
                 "consumes": [
                     "application/json"
                 ],
