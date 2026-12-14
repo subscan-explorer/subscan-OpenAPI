@@ -4288,7 +4288,7 @@ const docTemplate = `{
         },
         "/api/scan/event": {
             "post": {
-                "description": "Returns event details for a specific event index.",
+                "description": "Returns event details for a specific event index. event_index identifies the event (block-event position); extrinsic_index identifies its associated extrinsic.",
                 "consumes": [
                     "application/json"
                 ],
@@ -4322,7 +4322,7 @@ const docTemplate = `{
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/subscan_internal_model.ChainEvent"
+                                            "$ref": "#/definitions/internal_server_http.eventInfoResponse"
                                         }
                                     }
                                 }
@@ -21135,6 +21135,64 @@ const docTemplate = `{
                 }
             }
         },
+        "internal_server_http.eventInfoResponse": {
+            "type": "object",
+            "properties": {
+                "block_num": {
+                    "type": "integer"
+                },
+                "es_params": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "event_id": {
+                    "type": "string"
+                },
+                "event_idx": {
+                    "type": "integer"
+                },
+                "event_index": {
+                    "description": "Block number and event position, for example 11582877-24.",
+                    "type": "string"
+                },
+                "extrinsic_hash": {
+                    "type": "string"
+                },
+                "extrinsic_idx": {
+                    "type": "integer"
+                },
+                "extrinsic_index": {
+                    "description": "Associated extrinsic index, empty when none is recorded.",
+                    "type": "string"
+                },
+                "extrinsic_module": {
+                    "type": "string"
+                },
+                "finalized": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "module_id": {
+                    "type": "string"
+                },
+                "params": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/subscan_internal_model.EventParam"
+                    }
+                },
+                "params_raw": {
+                    "type": "string"
+                },
+                "phase": {
+                    "type": "integer"
+                }
+            }
+        },
         "internal_server_http.eventParamsParams": {
             "type": "object",
             "required": [
@@ -24287,59 +24345,6 @@ const docTemplate = `{
                 },
                 "validator": {
                     "type": "string"
-                }
-            }
-        },
-        "subscan_internal_model.ChainEvent": {
-            "type": "object",
-            "properties": {
-                "block_num": {
-                    "type": "integer"
-                },
-                "es_params": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "event_id": {
-                    "type": "string"
-                },
-                "event_idx": {
-                    "type": "integer"
-                },
-                "event_index": {
-                    "type": "string"
-                },
-                "extrinsic_hash": {
-                    "type": "string"
-                },
-                "extrinsic_idx": {
-                    "type": "integer"
-                },
-                "extrinsic_module": {
-                    "type": "string"
-                },
-                "finalized": {
-                    "type": "boolean"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "module_id": {
-                    "type": "string"
-                },
-                "params": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/subscan_internal_model.EventParam"
-                    }
-                },
-                "params_raw": {
-                    "type": "string"
-                },
-                "phase": {
-                    "type": "integer"
                 }
             }
         },

@@ -4124,6 +4124,45 @@ definitions:
     required:
     - event_index
     type: object
+  internal_server_http.eventInfoResponse:
+    properties:
+      block_num:
+        type: integer
+      es_params:
+        items:
+          type: string
+        type: array
+      event_id:
+        type: string
+      event_idx:
+        type: integer
+      event_index:
+        description: Block number and event position, for example 11582877-24.
+        type: string
+      extrinsic_hash:
+        type: string
+      extrinsic_idx:
+        type: integer
+      extrinsic_index:
+        description: Associated extrinsic index, empty when none is recorded.
+        type: string
+      extrinsic_module:
+        type: string
+      finalized:
+        type: boolean
+      id:
+        type: integer
+      module_id:
+        type: string
+      params:
+        items:
+          $ref: '#/definitions/subscan_internal_model.EventParam'
+        type: array
+      params_raw:
+        type: string
+      phase:
+        type: integer
+    type: object
   internal_server_http.eventParamsParams:
     properties:
       event_index:
@@ -6341,41 +6380,6 @@ definitions:
         type: string
       validator:
         type: string
-    type: object
-  subscan_internal_model.ChainEvent:
-    properties:
-      block_num:
-        type: integer
-      es_params:
-        items:
-          type: string
-        type: array
-      event_id:
-        type: string
-      event_idx:
-        type: integer
-      event_index:
-        type: string
-      extrinsic_hash:
-        type: string
-      extrinsic_idx:
-        type: integer
-      extrinsic_module:
-        type: string
-      finalized:
-        type: boolean
-      id:
-        type: integer
-      module_id:
-        type: string
-      params:
-        items:
-          $ref: '#/definitions/subscan_internal_model.EventParam'
-        type: array
-      params_raw:
-        type: string
-      phase:
-        type: integer
     type: object
   subscan_internal_model.ChainEventJson:
     properties:
@@ -13543,7 +13547,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Returns event details for a specific event index.
+      description: Returns event details for a specific event index. event_index identifies
+        the event (block-event position); extrinsic_index identifies its associated
+        extrinsic.
       parameters:
       - description: params
         in: body
@@ -13561,7 +13567,7 @@ paths:
             - $ref: '#/definitions/internal_server_http.J'
             - properties:
                 data:
-                  $ref: '#/definitions/subscan_internal_model.ChainEvent'
+                  $ref: '#/definitions/internal_server_http.eventInfoResponse'
               type: object
       summary: Get event by index
       tags:

@@ -459,8 +459,8 @@
       "title": "Get event by index",
       "url": "/api-36911013",
       "category": "Event",
-      "description": "Returns event details for a specific event index.",
-      "text": "POST /api/scan/event [\"event\",\"index\",\"scan\",\"log\",\"on-chain event\"] event_index  code  data  generated_at  message  data block_num  es_params  event_id  event_idx  event_index  extrinsic_hash  extrinsic_idx  extrinsic_module  finalized  id  module_id  params name  raw_value  type  type_name  value  params_raw  phase "
+      "description": "Returns event details for a specific event index. event_index identifies the event (block-event position); extrinsic_index identifies its associated extrinsic.",
+      "text": "POST /api/scan/event [\"event\",\"index\",\"scan\",\"log\",\"on-chain event\"] event_index  code  data  generated_at  message  data block_num  es_params  event_id  event_idx  event_index Block number and event position, for example 11582877-24. extrinsic_hash  extrinsic_idx  extrinsic_index Associated extrinsic index, empty when none is recorded. extrinsic_module  finalized  id  module_id  params name  raw_value  type  type_name  value  params_raw  phase "
     },
     {
       "title": "Get event parameters by index",
