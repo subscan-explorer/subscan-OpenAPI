@@ -552,6 +552,10 @@ definitions:
     properties:
       address:
         type: string
+      resolve_vm:
+        description: ResolveVM reads the contract VM at the latest indexed finalized
+          Asset Hub block for source verification.
+        type: boolean
     required:
     - address
     type: object
@@ -13747,7 +13751,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: This API only supports networks with EVM pallet(frontier or revive)
+      description: On Asset Hub, set resolve_vm to true to read pvm from the latest
+        indexed finalized Revive state before verification. If the VM cannot be resolved,
+        the request returns an error. Other requests use the indexed contract.
       parameters:
       - description: param
         in: body
@@ -13761,7 +13767,7 @@ paths:
         "200":
           description: OK
           schema: {}
-      summary: EVM contract detail
+      summary: Get EVM contract details
       tags:
       - EVM
       x-synonyms:

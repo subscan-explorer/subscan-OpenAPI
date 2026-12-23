@@ -498,11 +498,11 @@
       "text": "POST /api/scan/evm/blocks [\"evm\",\"blocks\",\"scan\",\"ethereum\",\"smart contract\",\"frontier\",\"block list\",\"block heights\"] page  row  "
     },
     {
-      "title": "EVM contract detail",
+      "title": "Get EVM contract details",
       "url": "/api-36911020",
       "category": "EVM",
-      "description": "This API only supports networks with EVM pallet(frontier or revive)",
-      "text": "POST /api/scan/evm/contract [\"evm\",\"contract\",\"scan\",\"ethereum\",\"smart contract\",\"frontier\",\"wasm contract\",\"evm contract\"] address  "
+      "description": "On Asset Hub, set resolve_vm to true to read pvm from the latest indexed finalized Revive state before verification. If the VM cannot be resolved, the request returns an error. Other requests use the indexed contract.",
+      "text": "POST /api/scan/evm/contract [\"evm\",\"contract\",\"scan\",\"ethereum\",\"smart contract\",\"frontier\",\"wasm contract\",\"evm contract\"] address  resolve_vm ResolveVM reads the contract VM at the latest indexed finalized Asset Hub block for source verification. "
     },
     {
       "title": "EVM contract list",

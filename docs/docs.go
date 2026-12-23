@@ -4574,7 +4574,7 @@ const docTemplate = `{
         },
         "/api/scan/evm/contract": {
             "post": {
-                "description": "This API only supports networks with EVM pallet(frontier or revive)",
+                "description": "On Asset Hub, set resolve_vm to true to read pvm from the latest indexed finalized Revive state before verification. If the VM cannot be resolved, the request returns an error. Other requests use the indexed contract.",
                 "consumes": [
                     "application/json"
                 ],
@@ -4584,7 +4584,7 @@ const docTemplate = `{
                 "tags": [
                     "EVM"
                 ],
-                "summary": "EVM contract detail",
+                "summary": "Get EVM contract details",
                 "parameters": [
                     {
                         "description": "param",
@@ -16046,6 +16046,10 @@ const docTemplate = `{
             "properties": {
                 "address": {
                     "type": "string"
+                },
+                "resolve_vm": {
+                    "description": "ResolveVM reads the contract VM at the latest indexed finalized Asset Hub block for source verification.",
+                    "type": "boolean"
                 }
             }
         },
